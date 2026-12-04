@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#103b34">
+  <meta name="description" content="Entenda o que você tinha, ganhou ou perdeu no mês e confira a origem de cada valor. Demonstração com três planos inteiramente fictícios.">
+  <title>Fechamento Claro · Extrato do plano</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='12' fill='%23103b34'/%3E%3Cpath d='m9 30 8-8 6 3 14-14v9L24 33l-6-3-9 9z' fill='%23c0ed9f'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <symbol id="i-logo" viewBox="0 0 48 48"><path fill="currentColor" stroke="none" d="m8 29 9-9 7 3 16-16v9L25 32l-7-3L8 39z"/><path fill="currentColor" opacity=".68" stroke="none" d="m27 36 12-12v7l-8 9z"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="15" rx="2.5"/><path d="M7.5 3.5v4m9-4v4M4 10h16"/></symbol>
+    <symbol id="i-person" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.3"/><path d="M5.5 20v-1.3a6.5 6.5 0 0 1 13 0V20"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M19 7V5.5A1.5 1.5 0 0 0 17.2 4L5.5 6.5A2 2 0 0 0 4 8.4V18a2 2 0 0 0 2 2h13a1 1 0 0 0 1-1V9a1 1 0 0 0-1-1H6.1"/><path d="M17 12h3v4h-3a2 2 0 0 1 0-4Z"/></symbol>
+    <symbol id="i-activity" viewBox="0 0 24 24"><path d="M3 12h4l3-7 4 14 3-7h4"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="m12 3 8 3v5.5c0 4-3 7.3-8 9.5-5-2.2-8-5.5-8-9.5V6z"/><path d="m8.3 11.8 2.4 2.4 5-5"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.3"/><path d="M12 7.2v5l3 1.8"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 3.5h8l4 4v13H6zM13.5 3.8V8h4"/><path d="M9 11.5h6M9 15h6"/></symbol>
+    <symbol id="i-trend" viewBox="0 0 24 24"><path d="m3 16 6-6 4 4 7-8m-6 0h6v6"/></symbol>
+    <symbol id="i-fx" viewBox="0 0 24 24"><path d="M4 8h15m-4-4 4 4-4 4M20 16H5m4-4-4 4 4 4"/></symbol>
+    <symbol id="i-deposit" viewBox="0 0 24 24"><path d="M12 3v11m-4-4 4 4 4-4M5 16v3a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-3"/></symbol>
+    <symbol id="i-withdraw" viewBox="0 0 24 24"><path d="M12 14V3m-4 4 4-4 4 4M5 16v3a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-3"/></symbol>
+    <symbol id="i-cost" viewBox="0 0 24 24"><path d="m6 3 2 1.5L10 3l2 1.5L14 3l2 1.5L18 3v17l-2-1.5-2 1.5-2-1.5-2 1.5-2-1.5L6 20zM9 9h6m-6 4h4"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 10.8V16m0-9h.01"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 4.8-9 4.8-9-4.8zM3 12l9 4.8 9-4.8M3 16.2l9 4.8 9-4.8"/></symbol>
+    <symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 3h6m-5 0v6l-5.2 8.7a1.6 1.6 0 0 0 1.4 2.5h11.6a1.6 1.6 0 0 0 1.4-2.5L14 9V3M7 15h10"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12m0-12L6 18"/></symbol>
+    <symbol id="i-table" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.2"/><path d="M3 9h18M10 9v11"/></symbol>
+  </svg>
+  <a class="skip-link" href="#main">Pular para o extrato</a>
+  <header class="site-header">
+    <div class="header-inner wrap">
+      <a href="#visao-geral" class="brand" aria-label="Fechamento Claro, início"><span class="brand-mark"><svg class="ico" aria-hidden="true"><use href="#i-logo"/></svg></span><span>Fechamento <b>Claro</b></span></a>
+      <nav class="primary-nav" aria-label="Seções do extrato">
+        <a href="#visao-geral" aria-current="location">Visão geral</a><a href="#composicao">Composição</a><a href="#historico">Histórico</a>
+      </nav>
+      <span class="demo-pill"><span class="demo-dot"></span>Demonstração</span>
+    </div>
+  </header>
+  <main id="main" class="wrap main">
+    <section id="visao-geral" aria-labelledby="page-title">
+      <div class="page-intro">
+        <div class="intro-copy"><p class="kicker"><span class="kicker-stroke"></span> Extrato do plano</p><h1 id="page-title">Fechamento mensal</h1><p class="intro-description">Veja quanto você tem, o que mudou e a origem de cada valor.</p></div>
+        <div class="filters" aria-label="Opções do extrato">
+          <label for="profile"><span>Perfil</span><span class="select-box"><svg class="ico lead" aria-hidden="true"><use href="#i-person"/></svg><select id="profile" disabled aria-controls="balance-content insight-content ledger-content history-content"></select><svg class="ico chevron" aria-hidden="true"><use href="#i-chevron"/></svg></span></label>
+          <label for="period"><span>Período</span><span class="select-box"><svg class="ico lead" aria-hidden="true"><use href="#i-calendar"/></svg><select id="period" disabled aria-controls="balance-content insight-content ledger-content history-content"></select><svg class="ico chevron" aria-hidden="true"><use href="#i-chevron"/></svg></span></label>
+        </div>
+      </div>
+      <div id="fatal" role="alert" hidden></div>
+      <noscript><p class="empty-note">Ative o JavaScript para consultar os fechamentos e as respectivas fontes.</p></noscript>
+      <div class="summary-grid" id="summary-grid">
+        <article class="balance-card" aria-labelledby="balance-title">
+          <svg class="balance-art" viewBox="0 0 340 250" preserveAspectRatio="xMaxYMin meet" aria-hidden="true"><defs><pattern id="dot-pattern" width="11" height="11" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".8" fill="#abd69f"/></pattern></defs><path fill="url(#dot-pattern)" d="M95 0h245v250H210L95 113z" opacity=".34"/><g fill="none" stroke="currentColor" stroke-width="1.15" transform="rotate(-31 246 58)"><rect x="204" y="-49" width="101" height="128" rx="30"/><rect x="194" y="-59" width="121" height="148" rx="38"/><rect x="184" y="-69" width="141" height="168" rx="46"/><rect x="174" y="-79" width="161" height="188" rx="54"/><rect x="164" y="-89" width="181" height="208" rx="62"/><rect x="154" y="-99" width="201" height="228" rx="70"/><rect x="144" y="-109" width="221" height="248" rx="78"/><rect x="134" y="-119" width="241" height="268" rx="86"/><rect x="124" y="-129" width="261" height="288" rx="94"/><rect x="114" y="-139" width="281" height="308" rx="102"/><rect x="104" y="-149" width="301" height="328" rx="110"/></g></svg>
+          <div id="balance-content" class="balance-content"><p class="card-overline"><svg class="ico" aria-hidden="true"><use href="#i-wallet"/></svg>Saldo no fechamento</p><h2 id="balance-title" class="balance-value">Carregando…</h2></div>
+        </article>
+        <article class="insight-card" aria-label="Resumo do período"><div id="insight-content"></div></article>
+      </div>
+    </section>
+    <div class="working-grid">
+      <section id="composicao" class="standard-card ledger-card" aria-labelledby="ledger-title">
+        <header class="section-heading"><p class="kicker"><span class="section-no">01</span> Composição</p><h2 id="ledger-title">Composição do mês</h2><p>Abra uma linha para conferir a conta e suas fontes.</p></header>
+        <div id="ledger-content"></div>
+      </section>
+      <section id="conferencia" class="standard-card verification-card" aria-labelledby="verification-title">
+        <header class="section-heading"><p class="kicker"><span class="section-no">02</span> Evidências</p><h2 id="verification-title">Conferência dos dados</h2><p>Veja o que os registros permitem confirmar.</p></header>
+        <div class="scenario-control"><label for="scenario">Cenário de evidência</label><span class="select-box"><svg class="ico lead" aria-hidden="true"><use href="#i-flask"/></svg><select id="scenario" disabled aria-controls="insight-content ledger-content verification-content"><option value="completo">Dados completos</option><option value="sem-cotacao">Sem cotação intermediária</option><option value="fluxo-sem-classe">Fluxo sem classificação</option></select><svg class="ico chevron" aria-hidden="true"><use href="#i-chevron"/></svg></span></div>
+        <div id="verification-content"></div>
+      </section>
+    </div>
+    <section id="historico" class="standard-card history-card" aria-labelledby="history-title">
+      <header class="section-heading history-heading"><div><p class="kicker"><span class="section-no">03</span> Histórico</p><h2 id="history-title">Últimos 12 fechamentos</h2><p>Selecione um mês para consultar o resultado sem aportes e resgates.</p></div><span class="chart-legend"><i class="key-pos"></i>Ganho<i class="key-neg"></i>Perda</span></header>
+      <div id="history-content"></div>
+    </section>
+    <footer class="footer"><span class="footer-brand"><svg class="ico" aria-hidden="true"><use href="#i-logo"/></svg>Fechamento Claro</span><span>Demonstrativo com dados fictícios <span aria-hidden="true">·</span> Sem conexão com contas reais</span></footer>
+  </main>
+  <dialog id="source-dialog" aria-labelledby="dialog-title"><div class="dialog-shell"><div class="dialog-heading"><p class="kicker"><span class="kicker-stroke"></span>Memória de cálculo</p><form method="dialog"><button type="submit" class="icon-button" aria-label="Fechar detalhe"><svg class="ico" aria-hidden="true"><use href="#i-close"/></svg></button></form></div><div id="source-content"></div><form class="dialog-foot" method="dialog"><button class="done-button" type="submit">Voltar ao extrato</button></form></div></dialog>
+  <p id="announcer" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></p>
+</body>
+</html>

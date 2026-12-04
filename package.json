@@ -1,0 +1,9 @@
+{
+  "name": "glina-fechamento-sintetico",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Demonstração D-03 com base sintética e testes de conciliação.",
+  "scripts": { "test": "node tests/run.js" },
+  "engines": { "node": ">=18" }
+}

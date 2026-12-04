@@ -1,0 +1,90 @@
+WEBVTT
+
+1
+00:00:00.450 --> 00:00:04.132
+Clara começou novembro com R$ 52.000.
+
+2
+00:00:04.332 --> 00:00:07.590
+Terminou com R$ 55.900.
+
+3
+00:00:07.790 --> 00:00:11.438
+Se ela te perguntar quanto ganhou, o que você responde?
+
+4
+00:00:12.478 --> 00:00:18.984
+O saldo subiu R$ 3.900. Mas Clara colocou R$ 5.000 do próprio bolso.
+
+5
+00:00:19.184 --> 00:00:24.732
+Separando esse aporte, a carteira perdeu R$ 1.100 no mês, já com a taxa.
+
+6
+00:00:25.292 --> 00:00:30.973
+Este é o Fechamento Claro, um extrato para quem acompanha investimentos em outra moeda.
+
+7
+00:00:31.173 --> 00:00:38.210
+Na primeira tela, Clara vê o patrimônio em reais e em dólares, e o resultado sem aportes nem resgates.
+
+8
+00:00:38.770 --> 00:00:43.797
+Vamos conferir a conta. A cota em dólar subiu de 100 para 102.
+
+9
+00:00:43.997 --> 00:00:49.223
+Usando o câmbio de abertura, isso acrescentou R$ 1.040 à carteira.
+
+10
+00:00:49.423 --> 00:00:57.786
+O dólar caiu de R$ 5,20 para R$ 5,00. O efeito cambial foi negativo em R$ 2.040.
+
+11
+00:00:58.346 --> 00:01:04.380
+Abrindo o componente, ela encontra a memória de cálculo e os registros que sustentam o valor.
+
+12
+00:01:04.580 --> 00:01:10.710
+Somando o efeito do ativo, o do câmbio e a taxa de R$ 100, a perda fecha em R$ 1.100.
+
+13
+00:01:11.270 --> 00:01:15.882
+E se faltar um dado? Aqui, retiramos a cotação intermediária.
+
+14
+00:01:16.082 --> 00:01:24.576
+Os saldos e o aporte continuam conferidos. A perda do mês permanece confirmada, mas a atribuição ao câmbio fica em aberto.
+
+15
+00:01:25.136 --> 00:01:29.595
+Agora, em outro cenário, a origem de uma movimentação é incerta.
+
+16
+00:01:29.795 --> 00:01:37.259
+O saldo continua visível. Já o resultado do mês fica em aberto, até sabermos se houve aporte ou resgate.
+
+17
+00:01:37.819 --> 00:01:45.533
+Há três perfis fictícios, com 12 fechamentos mensais para cada um. O histórico permite voltar a qualquer mês.
+
+18
+00:01:45.733 --> 00:01:53.546
+Testes automáticos conferem as contas. Para saber se a explicação funciona para as pessoas, a pergunta é outra.
+
+19
+00:01:54.106 --> 00:01:59.197
+No plano compartilhado da Glina, propomos um piloto com clientes e assessores.
+
+20
+00:01:59.397 --> 00:02:08.319
+Com os mesmos dados, compararíamos o extrato atual e este protótipo. Quantas pessoas explicam o resultado em até 30 segundos?
+
+21
+00:02:08.519 --> 00:02:14.816
+E quanto tempo o assessor gasta para esclarecer o mês? Essas duas medidas orientariam o piloto.
+
+22
+00:02:15.376 --> 00:02:22.567
+Fechamento Claro. Agora você sabe por que o saldo de Clara subiu, mesmo quando a carteira perdeu dinheiro.
+

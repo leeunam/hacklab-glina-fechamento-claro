@@ -1,0 +1,376 @@
+TAP version 13
+# Subtest: o catálogo contém 3 contas fictícias, 12 competências e 36 chaves distintas
+ok 1 - o catálogo contém 3 contas fictícias, 12 competências e 36 chaves distintas
+  ---
+  duration_ms: 2.766085
+  type: 'test'
+  ...
+# Subtest: conciliação integral · clara · 2025-12
+ok 2 - conciliação integral · clara · 2025-12
+  ---
+  duration_ms: 17.6425
+  type: 'test'
+  ...
+# Subtest: conciliação integral · clara · 2026-01
+ok 3 - conciliação integral · clara · 2026-01
+  ---
+  duration_ms: 2.086443
+  type: 'test'
+  ...
+# Subtest: conciliação integral · clara · 2026-02
+ok 4 - conciliação integral · clara · 2026-02
+  ---
+  duration_ms: 2.989899
+  type: 'test'
+  ...
+# Subtest: conciliação integral · clara · 2026-03
+ok 5 - conciliação integral · clara · 2026-03
+  ---
+  duration_ms: 2.474069
+  type: 'test'
+  ...
+# Subtest: conciliação integral · clara · 2026-04
+ok 6 - conciliação integral · clara · 2026-04
+  ---
+  duration_ms: 1.984534
+  type: 'test'
+  ...
+# Subtest: conciliação integral · clara · 2026-05
+ok 7 - conciliação integral · clara · 2026-05
+  ---
+  duration_ms: 2.039754
+  type: 'test'
+  ...
+# Subtest: conciliação integral · clara · 2026-06
+ok 8 - conciliação integral · clara · 2026-06
+  ---
+  duration_ms: 1.99035
+  type: 'test'
+  ...
+# Subtest: conciliação integral · clara · 2026-07
+ok 9 - conciliação integral · clara · 2026-07
+  ---
+  duration_ms: 2.760894
+  type: 'test'
+  ...
+# Subtest: conciliação integral · clara · 2026-08
+ok 10 - conciliação integral · clara · 2026-08
+  ---
+  duration_ms: 2.001703
+  type: 'test'
+  ...
+# Subtest: conciliação integral · clara · 2026-09
+ok 11 - conciliação integral · clara · 2026-09
+  ---
+  duration_ms: 1.735064
+  type: 'test'
+  ...
+# Subtest: conciliação integral · clara · 2026-10
+ok 12 - conciliação integral · clara · 2026-10
+  ---
+  duration_ms: 1.643712
+  type: 'test'
+  ...
+# Subtest: conciliação integral · clara · 2026-11
+ok 13 - conciliação integral · clara · 2026-11
+  ---
+  duration_ms: 1.758344
+  type: 'test'
+  ...
+# Subtest: conciliação integral · rafael · 2025-12
+ok 14 - conciliação integral · rafael · 2025-12
+  ---
+  duration_ms: 1.693752
+  type: 'test'
+  ...
+# Subtest: conciliação integral · rafael · 2026-01
+ok 15 - conciliação integral · rafael · 2026-01
+  ---
+  duration_ms: 1.742253
+  type: 'test'
+  ...
+# Subtest: conciliação integral · rafael · 2026-02
+ok 16 - conciliação integral · rafael · 2026-02
+  ---
+  duration_ms: 2.067007
+  type: 'test'
+  ...
+# Subtest: conciliação integral · rafael · 2026-03
+ok 17 - conciliação integral · rafael · 2026-03
+  ---
+  duration_ms: 2.055342
+  type: 'test'
+  ...
+# Subtest: conciliação integral · rafael · 2026-04
+ok 18 - conciliação integral · rafael · 2026-04
+  ---
+  duration_ms: 1.755979
+  type: 'test'
+  ...
+# Subtest: conciliação integral · rafael · 2026-05
+ok 19 - conciliação integral · rafael · 2026-05
+  ---
+  duration_ms: 1.64703
+  type: 'test'
+  ...
+# Subtest: conciliação integral · rafael · 2026-06
+ok 20 - conciliação integral · rafael · 2026-06
+  ---
+  duration_ms: 2.433969
+  type: 'test'
+  ...
+# Subtest: conciliação integral · rafael · 2026-07
+ok 21 - conciliação integral · rafael · 2026-07
+  ---
+  duration_ms: 1.938525
+  type: 'test'
+  ...
+# Subtest: conciliação integral · rafael · 2026-08
+ok 22 - conciliação integral · rafael · 2026-08
+  ---
+  duration_ms: 1.853366
+  type: 'test'
+  ...
+# Subtest: conciliação integral · rafael · 2026-09
+ok 23 - conciliação integral · rafael · 2026-09
+  ---
+  duration_ms: 1.85779
+  type: 'test'
+  ...
+# Subtest: conciliação integral · rafael · 2026-10
+ok 24 - conciliação integral · rafael · 2026-10
+  ---
+  duration_ms: 1.981804
+  type: 'test'
+  ...
+# Subtest: conciliação integral · rafael · 2026-11
+ok 25 - conciliação integral · rafael · 2026-11
+  ---
+  duration_ms: 1.929282
+  type: 'test'
+  ...
+# Subtest: conciliação integral · helena · 2025-12
+ok 26 - conciliação integral · helena · 2025-12
+  ---
+  duration_ms: 1.893046
+  type: 'test'
+  ...
+# Subtest: conciliação integral · helena · 2026-01
+ok 27 - conciliação integral · helena · 2026-01
+  ---
+  duration_ms: 1.969145
+  type: 'test'
+  ...
+# Subtest: conciliação integral · helena · 2026-02
+ok 28 - conciliação integral · helena · 2026-02
+  ---
+  duration_ms: 1.91478
+  type: 'test'
+  ...
+# Subtest: conciliação integral · helena · 2026-03
+ok 29 - conciliação integral · helena · 2026-03
+  ---
+  duration_ms: 1.793392
+  type: 'test'
+  ...
+# Subtest: conciliação integral · helena · 2026-04
+ok 30 - conciliação integral · helena · 2026-04
+  ---
+  duration_ms: 1.739068
+  type: 'test'
+  ...
+# Subtest: conciliação integral · helena · 2026-05
+ok 31 - conciliação integral · helena · 2026-05
+  ---
+  duration_ms: 2.017487
+  type: 'test'
+  ...
+# Subtest: conciliação integral · helena · 2026-06
+ok 32 - conciliação integral · helena · 2026-06
+  ---
+  duration_ms: 2.078539
+  type: 'test'
+  ...
+# Subtest: conciliação integral · helena · 2026-07
+ok 33 - conciliação integral · helena · 2026-07
+  ---
+  duration_ms: 1.961171
+  type: 'test'
+  ...
+# Subtest: conciliação integral · helena · 2026-08
+ok 34 - conciliação integral · helena · 2026-08
+  ---
+  duration_ms: 1.790089
+  type: 'test'
+  ...
+# Subtest: conciliação integral · helena · 2026-09
+ok 35 - conciliação integral · helena · 2026-09
+  ---
+  duration_ms: 1.851547
+  type: 'test'
+  ...
+# Subtest: conciliação integral · helena · 2026-10
+ok 36 - conciliação integral · helena · 2026-10
+  ---
+  duration_ms: 1.937577
+  type: 'test'
+  ...
+# Subtest: conciliação integral · helena · 2026-11
+ok 37 - conciliação integral · helena · 2026-11
+  ---
+  duration_ms: 1.850257
+  type: 'test'
+  ...
+# Subtest: o fechamento de cada mês é a abertura do seguinte para os três perfis
+ok 38 - o fechamento de cada mês é a abertura do seguinte para os três perfis
+  ---
+  duration_ms: 1.873854
+  type: 'test'
+  ...
+# Subtest: gabarito manual de Clara: sinal oposto, cinco componentes, caixa e duas moedas
+ok 39 - gabarito manual de Clara: sinal oposto, cinco componentes, caixa e duas moedas
+  ---
+  duration_ms: 2.247544
+  type: 'test'
+  ...
+# Subtest: Rafael em novembro é o segundo caso manual para comparação de entendimento
+ok 40 - Rafael em novembro é o segundo caso manual para comparação de entendimento
+  ---
+  duration_ms: 1.869011
+  type: 'test'
+  ...
+# Subtest: resgates são saídas externas e entram com o sinal inverso na memória do resultado
+ok 41 - resgates são saídas externas e entram com o sinal inverso na memória do resultado
+  ---
+  duration_ms: 10.176325
+  type: 'test'
+  ...
+# Subtest: 36 ausências de câmbio intermediário preservam patrimônios, fluxos e líquido
+ok 42 - 36 ausências de câmbio intermediário preservam patrimônios, fluxos e líquido
+  ---
+  duration_ms: 162.694163
+  type: 'test'
+  ...
+# Subtest: 36 rupturas de cobertura externa preservam saldos e retêm classificação, líquido e atribuição
+ok 43 - 36 rupturas de cobertura externa preservam saldos e retêm classificação, líquido e atribuição
+  ---
+  duration_ms: 43.078214
+  type: 'test'
+  ...
+# Subtest: 36 livros com lançamento duplicado são rejeitados e não somam o efeito duas vezes
+ok 44 - 36 livros com lançamento duplicado são rejeitados e não somam o efeito duas vezes
+  ---
+  duration_ms: 45.198964
+  type: 'test'
+  ...
+# Subtest: 36 desvios de um centavo no extrato final mantêm apenas o último saldo confirmado e sua data
+ok 45 - 36 desvios de um centavo no extrato final mantêm apenas o último saldo confirmado e sua data
+  ---
+  duration_ms: 84.33415
+  type: 'test'
+  ...
+# Subtest: 36 cotações intermediárias fora de data nunca são completadas com o câmbio anterior ou final
+ok 46 - 36 cotações intermediárias fora de data nunca são completadas com o câmbio anterior ou final
+  ---
+  duration_ms: 82.525045
+  type: 'test'
+  ...
+# Subtest: mesmo saldo não legitima aporte e taxa trocados por +R$ 1.000 e −R$ 1.000
+ok 47 - mesmo saldo não legitima aporte e taxa trocados por +R$ 1.000 e −R$ 1.000
+  ---
+  duration_ms: 3.912064
+  type: 'test'
+  ...
+# Subtest: se os registros de origem também mudam, o agregado de outro histórico de fluxo difere em R$ 1.000
+ok 48 - se os registros de origem também mudam, o agregado de outro histórico de fluxo difere em R$ 1.000
+  ---
+  duration_ms: 11.223455
+  type: 'test'
+  ...
+# Subtest: quando só a cobrança interna diverge o resultado líquido continua verificável
+ok 49 - quando só a cobrança interna diverge o resultado líquido continua verificável
+  ---
+  duration_ms: 4.193458
+  type: 'test'
+  ...
+# Subtest: uma linha bancária órfã, uma origem repetida ou referência de outra conta bloqueia fluxo externo
+ok 50 - uma linha bancária órfã, uma origem repetida ou referência de outra conta bloqueia fluxo externo
+  ---
+  duration_ms: 12.166831
+  type: 'test'
+  ...
+# Subtest: em um mesmo fechamento duas cotações possíveis dão atribuições diferentes na própria demonstração
+ok 51 - em um mesmo fechamento duas cotações possíveis dão atribuições diferentes na própria demonstração
+  ---
+  duration_ms: 5.461461
+  type: 'test'
+  ...
+# Subtest: trajetórias A/B manuais: mesma compra, aportes e saldos; ativos e câmbio diferentes
+ok 52 - trajetórias A/B manuais: mesma compra, aportes e saldos; ativos e câmbio diferentes
+  ---
+  duration_ms: 4.823707
+  type: 'test'
+  ...
+# Subtest: falta da nota de compra bloqueia atribuição mas mantém o saldo e o resultado
+ok 53 - falta da nota de compra bloqueia atribuição mas mantém o saldo e o resultado
+  ---
+  duration_ms: 2.271478
+  type: 'test'
+  ...
+# Subtest: nem uma negociação com nota pode usar quantidade incompatível com o caixa na sua marcação
+ok 54 - nem uma negociação com nota pode usar quantidade incompatível com o caixa na sua marcação
+  ---
+  duration_ms: 1.887029
+  type: 'test'
+  ...
+# Subtest: patrimônio final íntegro sobrevive a uma divergência somente na abertura
+ok 55 - patrimônio final íntegro sobrevive a uma divergência somente na abertura
+  ---
+  duration_ms: 1.122211
+  type: 'test'
+  ...
+# Subtest: sinal negativo declarado como aporte nas duas tabelas continua inválido
+ok 56 - sinal negativo declarado como aporte nas duas tabelas continua inválido
+  ---
+  duration_ms: 1.123593
+  type: 'test'
+  ...
+# Subtest: cobertura vazia e incompleta não equivale a zero; cobertura completa vazia vale zero
+ok 57 - cobertura vazia e incompleta não equivale a zero; cobertura completa vazia vale zero
+  ---
+  duration_ms: 2.758293
+  type: 'test'
+  ...
+# Subtest: a lista de marcações esperadas detecta a remoção completa do ponto intermediário
+ok 58 - a lista de marcações esperadas detecta a remoção completa do ponto intermediário
+  ---
+  duration_ms: 3.455393
+  type: 'test'
+  ...
+# Subtest: casos de ausência não alteram o objeto original nem a consulta de outro perfil
+ok 59 - casos de ausência não alteram o objeto original nem a consulta de outro perfil
+  ---
+  duration_ms: 1.706796
+  type: 'test'
+  ...
+# Subtest: unidades inteiras, arredondamento simétrico no meio centavo e frações sem double
+ok 60 - unidades inteiras, arredondamento simétrico no meio centavo e frações sem double
+  ---
+  duration_ms: 0.390079
+  type: 'test'
+  ...
+# Subtest: interface em DOM simulado · 108 combinações, fontes, links e comparador
+ok 61 - interface em DOM simulado · 108 combinações, fontes, links e comparador
+  ---
+  duration_ms: 546.625799
+  type: 'test'
+  ...
+1..61
+# tests 61
+# suites 0
+# pass 61
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1135.490923

@@ -181,5 +181,15 @@ async function start(){
   $('#profile').addEventListener('change',e=>update({profileId:e.target.value}));$('#period').addEventListener('change',e=>update({month:e.target.value}));$('#scenario').addEventListener('change',e=>update({scenario:e.target.value}));
   document.addEventListener('click',e=>{const src=e.target.closest('[data-source]');if(src){showSource(src.dataset.source);return;}const sel=e.target.closest('button[data-month]');if(sel){const month=sel.dataset.month,wasTable=Boolean(sel.closest('table'));update({month});const target=wasTable?`#history-content table [data-month="${month}"]`:`#history-content .history-month[data-month="${month}"]` ;$(target)?.focus({preventScroll:true});}});
   const dialog=$('#source-dialog');dialog.addEventListener('click',e=>{if(e.target!==dialog)return;const b=dialog.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)dialog.close();});watchNav();
+  // O extrato e suas memórias já funcionam mesmo se a consulta opcional estiver indisponível.
+  if (!$('#perguntas')) return;
+  try {
+    const { mountQuestions }=await import('./questions-ui.js');
+    mountQuestions({getContext:()=>({...state,profileName:profile.name,scenarioLabel:$('#scenario').selectedOptions?.[0]?.textContent,getReport:report})});
+  } catch {
+    $('#question-loading').hidden=true;
+    $('#question-controls').hidden=true;
+    $('#question-unavailable').hidden=false;
+  }
 }
 export const ready=start().catch(err=>{const fatal=$('#fatal');fatal.hidden=false;fatal.textContent='Não foi possível carregar este extrato. Abra o endereço publicado ou recarregue a página para tentar novamente.';console.error('Falha ao carregar o demonstrativo.',err);});

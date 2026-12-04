@@ -8,6 +8,7 @@
   <title>Fechamento Claro · Extrato do plano</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='12' fill='%23103b34'/%3E%3Cpath d='m9 30 8-8 6 3 14-14v9L24 33l-6-3-9 9z' fill='%23c0ed9f'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./questions.css">
   <script type="module" src="./app.js"></script>
 </head>
 <body>
@@ -39,7 +40,7 @@
     <div class="header-inner wrap">
       <a href="#visao-geral" class="brand" aria-label="Fechamento Claro, início"><span class="brand-mark"><svg class="ico" aria-hidden="true"><use href="#i-logo"/></svg></span><span>Fechamento <b>Claro</b></span></a>
       <nav class="primary-nav" aria-label="Seções do extrato">
-        <a href="#visao-geral" aria-current="location">Visão geral</a><a href="#composicao">Composição</a><a href="#historico">Histórico</a>
+        <a href="#visao-geral" aria-current="location">Visão geral</a><a href="#composicao">Composição</a><a href="#historico">Histórico</a><a href="#perguntas">Perguntas</a>
       </nav>
       <span class="demo-pill" title="Demonstração com dados fictícios"><span class="demo-dot"></span>Dados fictícios</span>
     </div>
@@ -49,8 +50,8 @@
       <div class="page-intro">
         <div class="intro-copy"><p class="kicker"><span class="kicker-stroke"></span> Extrato do plano</p><h1 id="page-title">Fechamento mensal</h1><p class="intro-description">Veja quanto você tem, o que mudou e a origem de cada valor.</p></div>
         <div class="filters" aria-label="Opções do extrato">
-          <label for="profile"><span>Perfil</span><span class="select-box"><svg class="ico lead" aria-hidden="true"><use href="#i-person"/></svg><select id="profile" disabled aria-controls="balance-content insight-content ledger-content history-content"></select><svg class="ico chevron" aria-hidden="true"><use href="#i-chevron"/></svg></span></label>
-          <label for="period"><span>Período</span><span class="select-box"><svg class="ico lead" aria-hidden="true"><use href="#i-calendar"/></svg><select id="period" disabled aria-controls="balance-content insight-content ledger-content history-content"></select><svg class="ico chevron" aria-hidden="true"><use href="#i-chevron"/></svg></span></label>
+          <label for="profile"><span>Perfil</span><span class="select-box"><svg class="ico lead" aria-hidden="true"><use href="#i-person"/></svg><select id="profile" disabled aria-controls="balance-content insight-content ledger-content history-content question-controls question-answer"></select><svg class="ico chevron" aria-hidden="true"><use href="#i-chevron"/></svg></span></label>
+          <label for="period"><span>Período</span><span class="select-box"><svg class="ico lead" aria-hidden="true"><use href="#i-calendar"/></svg><select id="period" disabled aria-controls="balance-content insight-content ledger-content history-content question-controls question-answer"></select><svg class="ico chevron" aria-hidden="true"><use href="#i-chevron"/></svg></span></label>
         </div>
       </div>
       <div id="fatal" role="alert" hidden></div>
@@ -70,7 +71,7 @@
       </section>
       <section id="conferencia" class="standard-card verification-card" aria-labelledby="verification-title">
         <header class="section-heading"><p class="kicker"><span class="section-no">02</span> Evidências</p><h2 id="verification-title">Conferência dos dados</h2><p>Veja o que os registros permitem confirmar.</p></header>
-        <div class="scenario-control"><label for="scenario">Cenário de evidência</label><span class="select-box"><svg class="ico lead" aria-hidden="true"><use href="#i-flask"/></svg><select id="scenario" disabled aria-controls="insight-content ledger-content verification-content"><option value="completo">Dados completos</option><option value="sem-cotacao">Sem cotação intermediária</option><option value="fluxo-sem-classe">Fluxo sem classificação</option></select><svg class="ico chevron" aria-hidden="true"><use href="#i-chevron"/></svg></span></div>
+        <div class="scenario-control"><label for="scenario">Cenário de evidência</label><span class="select-box"><svg class="ico lead" aria-hidden="true"><use href="#i-flask"/></svg><select id="scenario" disabled aria-controls="insight-content ledger-content verification-content question-controls question-answer"><option value="completo">Dados completos</option><option value="sem-cotacao">Sem cotação intermediária</option><option value="fluxo-sem-classe">Fluxo sem classificação</option></select><svg class="ico chevron" aria-hidden="true"><use href="#i-chevron"/></svg></span></div>
         <div id="verification-content"></div>
       </section>
     </div>
@@ -78,9 +79,64 @@
       <header class="section-heading history-heading"><div><p class="kicker"><span class="section-no">03</span> Histórico</p><h2 id="history-title">Últimos 12 fechamentos</h2><p>Selecione um mês para consultar o resultado sem aportes e resgates.</p></div><span class="chart-legend"><i class="key-pos"></i>Ganho<i class="key-neg"></i>Perda</span></header>
       <div id="history-content"></div>
     </section>
+    <section id="perguntas" class="standard-card questions-card" aria-labelledby="questions-title">
+      <div class="questions-layout">
+        <header class="questions-heading">
+          <div>
+            <p class="kicker"><span class="section-no">04</span> Perguntas</p>
+            <h2 id="questions-title">Pergunte ao extrato</h2>
+            <p>Consulte saldo, taxas, câmbio e resultado. Abra os registros fictícios usados em cada resposta.</p>
+          </div>
+          <img class="questions-mascot" src="./assets/lina-kit-hacklab.png" alt="Lina, mascote da Glina" width="600" height="830" loading="lazy" decoding="async">
+        </header>
+        <div class="questions-interaction">
+          <p id="question-loading">A consulta fica disponível quando o extrato carregar.</p>
+          <p id="question-unavailable" hidden>As perguntas estão indisponíveis agora. Você ainda pode consultar as fontes na <a href="#composicao">composição do mês</a>.</p>
+          <div id="question-controls" hidden>
+            <div class="question-context"><svg class="ico" aria-hidden="true"><use href="#i-person"/></svg><span id="question-context-label"></span><span id="question-context-scenario" hidden></span></div>
+            <form id="question-form" class="question-form">
+              <label for="question-input">Sua pergunta</label>
+              <div class="question-entry"><input id="question-input" type="text" placeholder="Escreva uma pergunta sobre seu plano" maxlength="320" autocomplete="off" aria-describedby="question-context-label question-context-scenario" required><button type="submit" class="question-submit">Consultar <svg class="ico" aria-hidden="true"><use href="#i-right"/></svg></button></div>
+            </form>
+            <div id="question-examples" class="question-examples" role="group" aria-labelledby="examples-label">
+              <span id="examples-label">Experimente</span>
+              <button type="button" data-question-example>Quanto paguei de taxas neste mês?</button>
+              <button type="button" data-question-example>Quanto rendeu meu plano este ano?</button>
+              <button type="button" data-question-example>Quanto o câmbio afetou meu resultado?</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <article id="question-answer" aria-labelledby="question-answer-title" hidden>
+        <div class="question-reading">
+          <p id="question-answer-status" class="kicker"></p>
+          <h3 id="question-answer-title" tabindex="-1" aria-describedby="question-message"></h3>
+          <p id="question-message"></p>
+        </div>
+        <div id="question-evidence" class="question-evidence" hidden>
+          <div class="question-proof-heading"><div><h4>Registros da resposta</h4><p id="question-proof-count"></p></div><div id="question-month-picker" hidden><label for="question-source-month">Fechamento</label><select id="question-source-month"></select></div></div>
+          <div id="question-source-list"></div>
+        </div>
+      </article>
+      <p id="question-update" class="sr-only" role="status" aria-atomic="true"></p>
+    </section>
     <footer class="footer"><span class="footer-brand"><svg class="ico" aria-hidden="true"><use href="#i-logo"/></svg>Fechamento Claro</span><a class="footer-link" href="./pitch.html">Apresentação do projeto</a><span>Demonstrativo com dados fictícios <span aria-hidden="true">·</span> Sem conexão com contas reais</span></footer>
   </main>
   <dialog id="source-dialog" aria-labelledby="dialog-title"><div class="dialog-shell"><div class="dialog-heading"><p class="kicker"><span class="kicker-stroke"></span>Memória de cálculo</p><form method="dialog"><button type="submit" class="icon-button" aria-label="Fechar detalhe"><svg class="ico" aria-hidden="true"><use href="#i-close"/></svg></button></form></div><div id="source-content"></div><form class="dialog-foot" method="dialog"><button class="done-button" type="submit">Voltar ao extrato</button></form></div></dialog>
+  <dialog id="question-source-dialog" aria-labelledby="question-source-title">
+    <div class="dialog-shell">
+      <div class="dialog-heading"><p class="kicker"><span class="kicker-stroke"></span>Fonte do demonstrativo</p><form method="dialog"><button class="icon-button" type="submit" aria-label="Fechar fonte"><svg class="ico" aria-hidden="true"><use href="#i-close"/></svg></button></form></div>
+      <h2 id="question-source-title" class="dialog-title"></h2>
+      <p id="question-source-context" class="dialog-period"></p>
+      <dl class="question-source-metadata">
+        <div><dt id="question-source-id-label">Identificador</dt><dd><code id="question-source-id"></code></dd></div>
+        <div><dt id="question-source-date-label">Data</dt><dd id="question-source-date"></dd></div>
+        <div id="question-source-version-row"><dt>Versão</dt><dd id="question-source-version"></dd></div>
+      </dl>
+      <div class="dialog-formula question-document"><h3 id="question-source-status"></h3><p id="question-source-detail"></p></div>
+      <form class="dialog-foot" method="dialog"><button class="done-button" type="submit">Voltar à resposta</button></form>
+    </div>
+  </dialog>
   <p id="announcer" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></p>
 </body>
 </html>

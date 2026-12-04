@@ -41,7 +41,7 @@
       <nav class="primary-nav" aria-label="Seções do extrato">
         <a href="#visao-geral" aria-current="location">Visão geral</a><a href="#composicao">Composição</a><a href="#historico">Histórico</a>
       </nav>
-      <span class="demo-pill"><span class="demo-dot"></span>Demonstração</span>
+      <span class="demo-pill" title="Demonstração com dados fictícios"><span class="demo-dot"></span>Dados fictícios</span>
     </div>
   </header>
   <main id="main" class="wrap main">
@@ -56,9 +56,9 @@
       <div id="fatal" role="alert" hidden></div>
       <noscript><p class="empty-note">Ative o JavaScript para consultar os fechamentos e as respectivas fontes.</p></noscript>
       <div class="summary-grid" id="summary-grid">
-        <article class="balance-card" aria-labelledby="balance-title">
+        <article class="balance-card" aria-labelledby="balance-caption balance-title">
           <svg class="balance-art" viewBox="0 0 340 250" preserveAspectRatio="xMaxYMin meet" aria-hidden="true"><defs><pattern id="dot-pattern" width="11" height="11" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".8" fill="#abd69f"/></pattern></defs><path fill="url(#dot-pattern)" d="M95 0h245v250H210L95 113z" opacity=".34"/><g fill="none" stroke="currentColor" stroke-width="1.15" transform="rotate(-31 246 58)"><rect x="204" y="-49" width="101" height="128" rx="30"/><rect x="194" y="-59" width="121" height="148" rx="38"/><rect x="184" y="-69" width="141" height="168" rx="46"/><rect x="174" y="-79" width="161" height="188" rx="54"/><rect x="164" y="-89" width="181" height="208" rx="62"/><rect x="154" y="-99" width="201" height="228" rx="70"/><rect x="144" y="-109" width="221" height="248" rx="78"/><rect x="134" y="-119" width="241" height="268" rx="86"/><rect x="124" y="-129" width="261" height="288" rx="94"/><rect x="114" y="-139" width="281" height="308" rx="102"/><rect x="104" y="-149" width="301" height="328" rx="110"/></g></svg>
-          <div id="balance-content" class="balance-content"><p class="card-overline"><svg class="ico" aria-hidden="true"><use href="#i-wallet"/></svg>Saldo no fechamento</p><h2 id="balance-title" class="balance-value">Carregando…</h2></div>
+          <div id="balance-content" class="balance-content"><p id="balance-caption" class="card-overline"><svg class="ico" aria-hidden="true"><use href="#i-wallet"/></svg>Saldo no fechamento</p><h2 id="balance-title" class="balance-value">Carregando…</h2></div>
         </article>
         <article class="insight-card" aria-label="Resumo do período"><div id="insight-content"></div></article>
       </div>
@@ -78,7 +78,7 @@
       <header class="section-heading history-heading"><div><p class="kicker"><span class="section-no">03</span> Histórico</p><h2 id="history-title">Últimos 12 fechamentos</h2><p>Selecione um mês para consultar o resultado sem aportes e resgates.</p></div><span class="chart-legend"><i class="key-pos"></i>Ganho<i class="key-neg"></i>Perda</span></header>
       <div id="history-content"></div>
     </section>
-    <footer class="footer"><span class="footer-brand"><svg class="ico" aria-hidden="true"><use href="#i-logo"/></svg>Fechamento Claro</span><span>Demonstrativo com dados fictícios <span aria-hidden="true">·</span> Sem conexão com contas reais</span></footer>
+    <footer class="footer"><span class="footer-brand"><svg class="ico" aria-hidden="true"><use href="#i-logo"/></svg>Fechamento Claro</span><a class="footer-link" href="./pitch.html">Apresentação do projeto</a><span>Demonstrativo com dados fictícios <span aria-hidden="true">·</span> Sem conexão com contas reais</span></footer>
   </main>
   <dialog id="source-dialog" aria-labelledby="dialog-title"><div class="dialog-shell"><div class="dialog-heading"><p class="kicker"><span class="kicker-stroke"></span>Memória de cálculo</p><form method="dialog"><button type="submit" class="icon-button" aria-label="Fechar detalhe"><svg class="ico" aria-hidden="true"><use href="#i-close"/></svg></button></form></div><div id="source-content"></div><form class="dialog-foot" method="dialog"><button class="done-button" type="submit">Voltar ao extrato</button></form></div></dialog>
   <p id="announcer" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></p>

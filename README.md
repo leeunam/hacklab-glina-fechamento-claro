@@ -2,7 +2,7 @@
 
 **Clara começou novembro com R$ 52.000 e terminou com R$ 55.900. Quanto ela ganhou?** O saldo cresceu R$ 3.900. Como Clara depositou R$ 5.000, a carteira perdeu R$ 1.100 no mês, já com a tarifa. A demonstração começa nesse caso e permite conferir cada parcela nas linhas do extrato fictício.
 
-[Abrir o extrato](https://leeunam.github.io/hacklab-glina-fechamento-claro/) · [Ver a apresentação](https://leeunam.github.io/hacklab-glina-fechamento-claro/pitch.html) · [Comparar com o extrato convencional](https://leeunam.github.io/hacklab-glina-fechamento-claro/?perfil=clara&mes=2026-11&cenario=completo&modo=convencional)
+[Abrir o extrato](https://leeunam.github.io/hacklab-glina-fechamento-claro/) · [Assistir ao pitch de 2 min 24 s](https://leeunam.github.io/hacklab-glina-fechamento-claro/video.html) · [Ver os slides](https://leeunam.github.io/hacklab-glina-fechamento-claro/pitch.html) · [Comparar com o extrato convencional](https://leeunam.github.io/hacklab-glina-fechamento-claro/?perfil=clara&mes=2026-11&cenario=completo&modo=convencional)
 
 Projeto para o **HackLab Glina 2026 · D-03, Extrato que qualquer um entende**. O recorte corresponde ao nível médio do catálogo, com um extrato gerado de dados estruturados, histórico gráfico e conferência dos totais. As três carteiras, os planos, suas cotações e seus documentos são inteiramente fictícios. A demo é educacional, sem cadastro ou conexão com investimentos reais.
 
@@ -55,7 +55,11 @@ A banca pode usar o link público sem instalar nada. Para trabalhar em uma cópi
 
 Os testes usam o executor nativo do **Node.js 18 ou mais recente**. Na raiz, execute `npm test` ou `node tests/run.js`. Não é necessário instalar pacotes. Os testes rodam sobre a mesma implementação utilizada pela interface.
 
-Em 4 de dezembro de 2026, a execução com **Node.js 22.22.1** registrou **60 testes aprovados e zero falhas**. Consulte a [saída completa do executor](docs/resultado-motor.tap). A suíte cobre os 36 fechamentos, os gabaritos de Clara e Rafael, a continuidade dos saldos, arredondamentos e duas histórias em que o mesmo saldo final admite explicações diferentes. Cinco testes percorrem todos os 36 registros para simular **180 variações com falha**. As 180 variações são iterações dentro da suíte, e não testes adicionais ou resultados obtidos com pessoas.
+Em 4 de dezembro de 2026, a execução com **Node.js 22.22.1** registrou **61 testes aprovados e zero falhas**. Consulte a [saída completa do executor](docs/resultado-testes.tap). São **60 testes do motor** e **um teste de integração da interface** que percorre 108 estados em uma representação simulada da página, combinando os 36 fechamentos com os três cenários de evidência.
+
+Também foi feita uma verificação de funcionamento no navegador, no endereço público HTTPS. O caso de Clara abriu, a memória do câmbio mostrou os registros e as duas simulações de pendência responderam. Essa verificação de navegação é separada tanto dos testes do motor quanto do protocolo com leitores.
+
+Os testes do motor cobrem os 36 fechamentos, os gabaritos de Clara e Rafael, a continuidade dos saldos, arredondamentos e duas histórias em que o mesmo saldo final admite explicações diferentes. Cinco testes percorrem todos os 36 registros para simular **180 variações com falha**. As 180 variações e os 108 estados são iterações dentro da suíte. Essas verificações não medem a compreensão de quem lê o extrato.
 
 | Falha simulada em cada um dos 36 fechamentos | Comportamento verificado |
 | --- | --- |
@@ -69,8 +73,9 @@ Em 4 de dezembro de 2026, a execução com **Node.js 22.22.1** registrou **60 te
 | [index.html](index.html), [styles.css](styles.css) e [app.js](app.js) | Tela interativa, histórico, comparador de leitura e detalhes das fontes. |
 | [data.js](data.js) e [fixtures/](fixtures/) | Perfis, documentos e marcações sintéticas para as 36 combinações de perfil e mês. |
 | [engine.js](engine.js) | Verificação de origem, cálculo por intervalo e decisão sobre os valores publicáveis. |
-| [tests/engine.test.js](tests/engine.test.js) e [resultado da execução](docs/resultado-motor.tap) | Casos de verificação do motor e contagens observadas. |
-| [pitch.html](pitch.html) e [roteiro editável](docs/pitch.md) | Apresentação navegável e roteiro para o pitch. |
+| [tests/engine.test.js](tests/engine.test.js), [tests/ui.test.js](tests/ui.test.js) e [saída dos testes](docs/resultado-testes.tap) | Casos de verificação do motor e da interface, com as contagens observadas. |
+| [video.html](video.html), [vídeo MP4](docs/fechamento-claro-pitch.mp4) e [legendas](docs/fechamento-claro-pitch.vtt) | Pitch de 2 min 23,9 s, com cenas ilustradas e locução sintética em português. A interação com o extrato está no link da demo. |
+| [pitch.html](pitch.html) e [roteiro editável](docs/pitch.md) | Apresentação navegável e roteiro para demonstrar o aplicativo. |
 | [Protocolo de compreensão](docs/teste-de-compreensao.md) e [ficha vazia](docs/registro-compreensao.csv) | Comparação planejada com extrato convencional, perguntas, gabarito, ordem alternada e registro de respostas. |
 
 ## O que falta validar
@@ -81,6 +86,7 @@ A [Glina descreve](https://glina.tech/#access) um fluxo em que parceiro e client
 
 ## Créditos, fontes e uso de IA
 
-- **Projeto e materiais.** Interface, ícones vetoriais, textos, dados e testes foram produzidos para esta demonstração. O navegador usa fontes instaladas no dispositivo. O aplicativo não distribui bibliotecas de terceiros, fontes externas, música nem imagens de catálogo. Os arquivos originais editáveis acompanham o repositório. A publicação para avaliação segue o [edital oficial](https://www.hacklabglina.com/assets/docs/Edital_Hacklab_Glina_2026.pdf?v=4), em especial os itens 9 e 13.
+- **Projeto e materiais.** Interface, ícones vetoriais, textos, dados e testes foram produzidos para esta demonstração. O navegador usa fontes instaladas no dispositivo. O aplicativo não distribui bibliotecas de terceiros, fontes externas, música nem imagens de catálogo. O código, os dados, os slides, o roteiro e as legendas editáveis acompanham o repositório. A publicação para avaliação segue o [edital oficial](https://www.hacklabglina.com/assets/docs/Edital_Hacklab_Glina_2026.pdf?v=4), em especial os itens 9 e 13.
+- **Produção do vídeo.** O pitch usa quadros ilustrados do projeto, som de abertura sintetizado e narração em português brasileiro feita localmente no [eSpeak NG](https://github.com/espeak-ng/espeak-ng). [Pillow](https://python-pillow.org/) e [GStreamer](https://gstreamer.freedesktop.org/) foram usados na produção dos quadros e na montagem do MP4. Distribuímos a mídia final, o pôster e as legendas. O aplicativo e o repositório não incorporam código dessas ferramentas, músicas, clipes externos ou imitação de uma voz real.
 - **Fontes de contexto.** [Catálogo oficial, D-03, páginas 7 a 9](https://www.hacklabglina.com/assets/docs/desafios-v3.pdf?v=3) e [apresentação institucional da Glina](https://glina.tech/). Os valores de preços, tarifas e câmbio da demo foram criados pelo projeto e não são séries de mercado.
-- **Inteligência artificial.** ChatGPT e Codex, com agentes da OpenAI, auxiliaram no planejamento, na criação dos dados fictícios, no desenvolvimento e revisão do cálculo e da interface, nos testes e na elaboração da documentação e da apresentação. O texto da tela é produzido por regras condicionais a partir dos resultados verificados. Nenhum modelo de linguagem é chamado em tempo de execução.
+- **Inteligência artificial.** ChatGPT e Codex, com agentes da OpenAI, auxiliaram no planejamento, na criação dos dados fictícios, no desenvolvimento e revisão do cálculo e da interface, nos testes e na elaboração da documentação e da apresentação. Em uma consulta separada pela interface web, o Gemini da Google revisou a diferença entre +R$ 3.900 de saldo e −R$ 1.100 de resultado no caso fictício de Clara e sugeriu dois ajustes de redação da interface. O texto exibido na demo é produzido por regras condicionais a partir dos resultados verificados. Nenhum modelo de linguagem é chamado em tempo de execução.

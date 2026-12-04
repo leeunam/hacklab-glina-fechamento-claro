@@ -43,7 +43,7 @@ function balance(){
   const r=active;
   const close=r.status.balance==='verified'?r.closing:r.lastConfirmed?.amount;
   const cutoff=r.status.balance==='verified'?r.dates.close:r.lastConfirmed?.date;
-  $('#balance-content').innerHTML=`<p class="card-overline">${icon('wallet')}${r.status.balance==='verified'?'Saldo no fechamento':'Último saldo confirmado'}</p>
+  $('#balance-content').innerHTML=`<p class="card-overline" id="balance-caption">${icon('wallet')}${r.status.balance==='verified'?'Saldo no fechamento':'Último saldo confirmado'}</p>
     <h2 id="balance-title">${metricButton(r.status.balance==='verified'?'closing':'opening','balance-title-button',`<span class="balance-value">${esc(amount(close))}</span>${icon('right')}`)}</h2>
     ${metricButton('closingUsd','usd-line',`<strong>${esc(amount(r.closingUsd,false,'USD'))}</strong> equivalentes ${icon('right')}`)}
     <p class="balance-date">Posição em ${esc(displayDate(cutoff))}${r.closingRate!=null?` <span aria-hidden="true">·</span> US$ 1 = R$ ${esc(quote.format(r.closingRate))}`:''}</p>
@@ -86,7 +86,7 @@ function ledger(){
   const max=Math.max(1,...componentKeys.map(k=>Math.abs(valueFor(k)||0)));
   const book=(key,text)=> metricButton(key,'bookend',`<span>${text}</span><strong>${esc(amount(active[key]))}</strong>${icon('right')}`);
   const rows=componentKeys.map(key=>{const cfg=catalog[key],val=valueFor(key),w=finite(val)?Math.max(val===0?0:1.5,Math.abs(val)/max*49):0;
-    return metricButton(key,'component-row',`<span class="row-icon" data-kind="${key}">${icon(cfg.icon)}</span><span class="row-name">${cfg.label}</span><span aria-hidden="true" class="micro-track${val<0?' neg':''}${!finite(val)?' empty':''}"><i style="width:${w.toFixed(2)}%"></i></span><span class="row-amount ${tone(val)}">${esc(amount(val,true))}</span>${icon('right')}`);
+    return metricButton(key,'component-row',`<span class="row-icon" data-kind="${key}">${icon(cfg.icon)}</span><span class="row-name">${cfg.label}${key==='fees'&&active.fees==null&&finite(val)?'<small>Cobrança documentada</small>':''}</span><span aria-hidden="true" class="micro-track${val<0?' neg':''}${!finite(val)?' empty':''}"><i style="width:${w.toFixed(2)}%"></i></span><span class="row-amount ${tone(val)}">${esc(amount(val,true))}</span>${icon('right')}`);
   }).join('');
   $('#ledger-content').innerHTML=`<div class="ledger-list">${book('opening','Saldo de abertura')}<div class="components">${rows}</div>${book('closing','Saldo de fechamento')}</div>`;
 }
@@ -97,7 +97,7 @@ function noteText(){
     const missing=(r.evidence.fx||[]).find(x=>x.status==='missing');
     return `A cotação${missing?' de '+displayDate(missing.date):' intermediária'} está ausente. Saldo, resultado e cobranças documentadas seguem disponíveis. A divisão entre ativo e câmbio aguarda a fonte.`;
   }
-  if(r.status.balance==='verified')return 'O saldo está confirmado. Para calcular o resultado, é preciso classificar o movimento no registro de origem. Os efeitos por causa seguem pendentes.';
+  if(r.status.balance==='verified')return 'O saldo e a cobrança documentada continuam disponíveis. Falta classificar o movimento na origem para publicar o resultado e sua composição.';
   return r.issues[0]?.message||'A conciliação aguarda as fontes indicadas.';
 }
 function verification(){
@@ -112,7 +112,7 @@ function history(label){
   const buttons=historyRows.map(r=>{const n=r.net,short=shortMonth.format(new Date(`${r.month}-15T12:00:00Z`)).replace('.','');const pretty=capitalize(monthLabel(r.month));const txt=`${pretty}, resultado ${amount(n,true)}`;
     return `<button type="button" data-month="${esc(r.month)}" class="history-month" aria-label="${esc(txt)}" title="${esc(txt)}" aria-pressed="${r.month===state.month}"><span class="bar-space" aria-hidden="true"><i class="history-bar ${!finite(n)?'unavailable':n<0?'neg':n===0?'zero':''}" style="height:${(finite(n)?Math.max(2,Math.abs(n)/max*40):8).toFixed(2)}px"></i></span><span class="month-label">${esc(short)}</span></button>`;}).join('');
   const trs=[...historyRows].reverse().map(r=>`<tr><th scope="row"><button type="button" data-month="${esc(r.month)}" aria-label="Abrir ${esc(monthLabel(r.month))}">${esc(capitalize(monthLabel(r.month)))}</button></th><td>${esc(amount(r.closing))}</td><td class="${tone(r.net)}">${esc(amount(r.net,true))}</td></tr>`).join('');
-  $('#history-content').innerHTML=`<div class="history-inner"><div class="history-chart" role="group" aria-label="Resultado líquido de cada fechamento">${buttons}</div><div class="history-foot"><p class="history-readout"><strong>${esc(label)}</strong> <span aria-hidden="true">·</span> Resultado líquido ${esc(amount(active.net,true))}.</p>${state.scenario!=='completo'?'<p class="history-readout">A simulação afeta apenas o mês selecionado.</p>':''}</div><details class="table-details"${expanded?' open':''}><summary>${icon('table')} Ver valores em tabela ${icon('chevron','table-chevron')}</summary><table class="history-table"><caption class="sr-only">Histórico de fechamentos fictícios de ${esc(profile.name)}</caption><thead><tr><th scope="col">Período</th><th scope="col">Saldo final</th><th scope="col">Resultado líquido</th></tr></thead><tbody>${trs}</tbody></table></details></div>`;
+  $('#history-content').innerHTML=`<div class="history-inner"><div class="history-chart" role="group" aria-label="Resultado líquido de cada fechamento">${buttons}</div><div class="history-foot"><p class="history-readout"><strong>${esc(label)}</strong> <span aria-hidden="true">·</span> Resultado líquido ${esc(amount(active.net,true))}.</p>${state.scenario!=='completo'?'<p class="history-readout">A simulação afeta apenas o mês selecionado.</p>':''}<a class="history-jump" href="#visao-geral">Ver resumo do mês ↑</a></div><details class="table-details"${expanded?' open':''}><summary>${icon('table')} Ver valores em tabela ${icon('chevron','table-chevron')}</summary><table class="history-table"><caption class="sr-only">Histórico de fechamentos fictícios de ${esc(profile.name)}</caption><thead><tr><th scope="col">Período</th><th scope="col">Saldo final</th><th scope="col">Resultado líquido</th></tr></thead><tbody>${trs}</tbody></table></details></div>`;
 }
 function render(announce=false){
   profile=models.PROFILES.find(p=>p.id===state.profileId); active=report(state.profileId,state.month,state.scenario); const label=capitalize(monthLabel(state.month));
@@ -134,6 +134,11 @@ function refsFor(key){
     const combined=['opening','closing','deposits','withdrawals','fx','fees'].flatMap(k=>active.evidence[k]||[]);
     return Array.from(new Map(combined.map(source=>[source.id+'|'+source.title,source])).values());
   }
+  if(key==='fees'&&active.fees==null&&finite(valueFor('fees')))return active.evidence.knownFees||active.evidence.fees||[];
+  if(['asset','fx'].includes(key)&&active.status.net==='pending'){
+    const blocked=(active.evidence.net||[]).filter(s=>s.status!=='verified');
+    return [...new Map([...blocked,...(active.evidence[key]||[])].map(s=>[s.id+'|'+s.title,s])).values()];
+  }
   return active.evidence[key]||[];
 }
 function formulaFor(key){
@@ -142,7 +147,12 @@ function formulaFor(key){
     const terms=componentKeys.map(k=>amount(valueFor(k),true)).join(' ');
     return `${amount(active.opening)} ${terms} = ${amount(active.closing)}. A soma coincide com o saldo de fechamento informado pelo extrato.`;
   }
-  if(key==='fees'&&active.fees==null&&finite(valueFor('fees')))return `Cobrança documentada de ${amount(Math.abs(valueFor('fees')))}. O registro de faturamento confirma a tarifa independentemente da atribuição completa do resultado.`;
+  if(key==='fees'&&active.fees==null&&finite(valueFor('fees')))return `${active.formulas.knownFees||`Cobrança documentada de ${amount(Math.abs(valueFor('fees')))}.`} O faturamento confirma essa tarifa. A decomposição completa do resultado continua pendente.`;
+  if(['asset','fx'].includes(key)&&!finite(valueFor(key))){
+    if(active.status.net==='pending')return 'O movimento ainda precisa ser classificado na origem. Sem confirmar os aportes e os resgates, o resultado líquido e sua atribuição completa ficam pendentes.';
+    const missing=(active.evidence.fx||[]).find(s=>s.status==='missing');
+    if(missing)return `Falta a cotação de ${displayDate(missing.date)}. As posições de abertura e fechamento permitem calcular o resultado líquido, mas são insuficientes para separar o que veio dos ativos e do câmbio.`;
+  }
   return active.formulas[key]||'Verifique os registros datados abaixo.';
 }
 function showSource(key){
@@ -151,7 +161,7 @@ function showSource(key){
   const sortRefs=[...refs].sort((a,b)=>(b.status==='verified'?0:1)-(a.status==='verified'?0:1));
   const extra=key==='asset'||key==='fx'?'<p class="event-detail">Em cada intervalo, aplicamos a variação do preço ao câmbio anterior. O efeito da mudança do câmbio usa o preço atualizado.</p>':'';
   $('#source-content').innerHTML=`<h2 id="dialog-title" class="dialog-title">${esc(cfg.label)}</h2><p class="dialog-period">${esc(profile.name)} <span aria-hidden="true">·</span> ${esc(capitalize(monthLabel(state.month)))}</p><div class="dialog-value"><strong class="${cfg.signed?tone(val):ok?'':'pending'}">${key==='reconciliation'&&ok?'Diferença de ':''}${esc(amount(val,!!cfg.signed,cfg.currency||'BRL'))}</strong>${BADGE(ok,key==='fees'&&active.fees==null&&ok?'Cobrança documentada':undefined)}</div>
-    <div class="dialog-formula"><h3>${ok?'Como chegamos a esse valor':'Por que está pendente'}</h3><p>${esc(formulaFor(key))}</p>${extra}</div><h3 class="sources-heading">Fontes do demonstrativo</h3><ul class="source-list">${sortRefs.map(s=>`<li class="source-line"><div class="event-top">${icon(s.status==='verified'?'file':'clock')}<strong>${esc(s.title)}</strong></div><div class="event-meta"><time${/^\d{4}-\d\d-\d\d$/.test(s.date)?` datetime="${esc(s.date)}"`:''}>${esc(displayDate(s.date))}</time><span aria-hidden="true">·</span><code>${esc(s.id)}</code>${s.status!=='verified'?`<span class="source-warning">${s.status==='missing'?'Fonte ausente':'Divergência'}</span>`:''}</div><p class="event-detail">${esc(s.detail)}</p></li>`).join('')}</ul>`;
+    <div class="dialog-formula"><h3>${ok?'Como chegamos a esse valor':'Por que está pendente'}</h3><p>${esc(formulaFor(key))}</p>${extra}</div><h3 class="sources-heading">Fontes do demonstrativo</h3><ul class="source-list">${sortRefs.map(s=>`<li class="source-line"><div class="event-top">${icon(s.status==='verified'?'file':'clock')}<strong>${esc(s.title)}</strong></div><div class="event-meta"><time${/^\d{4}-\d\d-\d\d$/.test(s.date)?` datetime="${esc(s.date)}"`:''}>${esc(displayDate(s.date))}</time><span aria-hidden="true">·</span><code>${esc(s.id)}</code>${s.version?`<span aria-label="Versão ${esc(s.version)}">v${esc(s.version)}</span>`:''}${s.status!=='verified'?`<span class="source-warning">${s.status==='missing'?'Fonte ausente':'Divergência'}</span>`:''}</div><p class="event-detail">${esc(s.detail)}</p></li>`).join('')}</ul>`;
   const dialog=$('#source-dialog');if(!dialog.open){dialog.showModal();dialog.scrollTop=0;}
 }
 function watchNav(){
@@ -172,4 +182,4 @@ async function start(){
   document.addEventListener('click',e=>{const src=e.target.closest('[data-source]');if(src){showSource(src.dataset.source);return;}const sel=e.target.closest('button[data-month]');if(sel){const month=sel.dataset.month,wasTable=Boolean(sel.closest('table'));update({month});const target=wasTable?`#history-content table [data-month="${month}"]`:`#history-content .history-month[data-month="${month}"]` ;$(target)?.focus({preventScroll:true});}});
   const dialog=$('#source-dialog');dialog.addEventListener('click',e=>{if(e.target!==dialog)return;const b=dialog.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)dialog.close();});watchNav();
 }
-start().catch(err=>{const fatal=$('#fatal');fatal.hidden=false;fatal.textContent='Não foi possível carregar este extrato. Abra o endereço publicado ou recarregue a página para tentar novamente.';console.error('Falha ao carregar o demonstrativo.',err);});
+export const ready=start().catch(err=>{const fatal=$('#fatal');fatal.hidden=false;fatal.textContent='Não foi possível carregar este extrato. Abra o endereço publicado ou recarregue a página para tentar novamente.';console.error('Falha ao carregar o demonstrativo.',err);});

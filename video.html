@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#103b34">
+  <meta name="description" content="Apresentação do Fechamento Claro para o desafio D-03 do HackLab Glina 2026.">
+  <title>Vídeo do projeto · Fechamento Claro</title>
+  <style>
+    :root { color-scheme: dark; background: #102d29; color: #f5f8eb; font-family: system-ui, sans-serif; }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    main { width: min(960px, 100% - 2rem); margin: 3rem auto; }
+    header { margin-bottom: 1.5rem; }
+    p { color: #c6ddd2; line-height: 1.55; }
+    .context { color: #c0ed9f; font-size: .875rem; font-weight: 700; letter-spacing: .05em; }
+    h1 { margin: .3rem 0; font-size: clamp(2rem, 6vw, 3.5rem); letter-spacing: -.055em; }
+    video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #081b18; border: 1px solid #4b6861; border-radius: 1rem; }
+    nav { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.25rem; }
+    a { padding: .65rem 1rem; border: 1px solid #86ac9d; border-radius: .65rem; color: #f5f8eb; text-decoration: none; }
+    a:first-child { color: #102d29; background: #c0ed9f; border-color: #c0ed9f; font-weight: 700; }
+    a:hover { text-decoration: underline; }
+    a:focus-visible, video:focus-visible { outline: 3px solid #e3fa8a; outline-offset: 3px; }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="context">HACKLAB GLINA 2026 · DESAFIO D-03</p>
+      <h1>Fechamento Claro</h1>
+      <p>Extrato mensal com explicações que você pode conferir nos registros de origem.</p>
+    </header>
+    <video controls playsinline preload="metadata" poster="./docs/fechamento-claro-poster.jpg" aria-label="Pitch do Fechamento Claro com legendas em português">
+      <source src="./docs/fechamento-claro-pitch.mp4" type="video/mp4">
+      <track kind="captions" srclang="pt-BR" label="Português" src="./docs/fechamento-claro-pitch.vtt">
+      <p><a href="./docs/fechamento-claro-pitch.mp4">Abrir o vídeo</a></p>
+    </video>
+    <nav aria-label="Explorar o projeto">
+      <a href="./">Abrir a demonstração</a>
+      <a href="./pitch.html">Ver a apresentação em slides</a>
+    </nav>
+  </main>
+</body>
+</html>
